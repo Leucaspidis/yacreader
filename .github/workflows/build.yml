@@ -244,7 +244,7 @@ jobs:
   windows-x64-qt6:
     name: Windows x64 (Qt6)
     runs-on: windows-2022
-    needs: [initialization, code-format-validation]
+    needs: [initialization]
     steps:
       - uses: actions/checkout@v6
 
