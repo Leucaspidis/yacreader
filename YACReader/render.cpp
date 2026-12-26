@@ -797,6 +797,9 @@ void Render::createComic(const QString &path)
         return;
     }
 
+    comic->setAlwaysOpenAtFirstPage(Configuration::getConfiguration().getAlwaysOpenAtFirstPage());
+    comic->setOpenedInPrivacyMode(Configuration::getConfiguration().getPrivacyMode());
+
     connect(comic, QOverload<>::of(&Comic::errorOpening), this, QOverload<>::of(&Render::errorOpening), Qt::QueuedConnection);
     connect(comic, QOverload<QString>::of(&Comic::errorOpening), this, QOverload<QString>::of(&Render::errorOpening), Qt::QueuedConnection);
     connect(comic, &Comic::crcErrorFound, this, &Render::crcError, Qt::QueuedConnection);
@@ -1368,7 +1371,16 @@ void Render::removeBookmark(int page)
 
 void Render::save()
 {
+    if (isPrivateSession()) {
+        return;
+    }
+
     comic->saveBookmarks();
+}
+
+bool Render::isPrivateSession() const
+{
+    return Configuration::getConfiguration().getPrivacyMode() || (comic != nullptr && comic->openedInPrivacyMode());
 }
 
 Bookmarks *Render::getBookmarks()

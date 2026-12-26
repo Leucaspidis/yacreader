@@ -43,6 +43,8 @@ protected:
     bool _errorOpening;
 
     void resolveFirstPage();
+    bool _alwaysOpenAtFirstPage = false;
+    bool _openedInPrivacyMode = false;
 
 public:
     static const QStringList imageExtensions;
@@ -92,6 +94,11 @@ public slots:
     void setBookmark(int index);
     void removeBookmark(int index);
     void saveBookmarks();
+    // ignore the saved reading position, must be set before processing starts
+    void setAlwaysOpenAtFirstPage(bool enabled) { _alwaysOpenAtFirstPage = enabled; }
+    // remembered so turning privacy mode off does not save a comic opened while it was on
+    void setOpenedInPrivacyMode(bool enabled) { _openedInPrivacyMode = enabled; }
+    bool openedInPrivacyMode() const { return _openedInPrivacyMode; }
     void checkIsBookmark(int index);
     void updateBookmarkImage(int);
     void setPageLoaded(int page);

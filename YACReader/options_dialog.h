@@ -33,6 +33,9 @@ private:
 
     QCheckBox *showTimeInInformationLabel;
 
+    QCheckBox *alwaysOpenAtFirstPage;
+    QCheckBox *privacyMode;
+
     QCheckBox *circularMagnifyingGlass;
     QCheckBox *magnifyingGlassRing;
     QCheckBox *magnifyingGlassEdgeEase;

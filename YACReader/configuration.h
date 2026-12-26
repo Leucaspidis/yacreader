@@ -75,6 +75,13 @@ public:
     YACReader::FitMode getFitMode() { return static_cast<YACReader::FitMode>(settings->value(FITMODE, YACReader::FitMode::FullPage).toInt()); }
     void setFitMode(YACReader::FitMode fitMode) { settings->setValue(FITMODE, static_cast<int>(fitMode)); }
 
+    bool getAlwaysOpenAtFirstPage() { return settings->value(ALWAYS_OPEN_AT_FIRST_PAGE, false).toBool(); }
+    void setAlwaysOpenAtFirstPage(bool b) { settings->setValue(ALWAYS_OPEN_AT_FIRST_PAGE, b); }
+
+    // while enabled, no reading history is saved
+    bool getPrivacyMode() { return settings->value(PRIVACY_MODE, false).toBool(); }
+    void setPrivacyMode(bool b) { settings->setValue(PRIVACY_MODE, b); }
+
     // openRecent
     int getOpenRecentSize() { return settings->value("recentSize", 25).toInt(); }
     QStringList openRecentList() { return settings->value("recentFiles").toStringList(); }

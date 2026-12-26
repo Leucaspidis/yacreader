@@ -293,7 +293,7 @@ void Comic::resolveFirstPage()
         _firstPage = bm->getLastPage();
     }
 
-    if (_firstPage < 0 || _firstPage >= _pages.size()) {
+    if (_alwaysOpenAtFirstPage || _firstPage < 0 || _firstPage >= _pages.size()) {
         _firstPage = 0;
     }
 }

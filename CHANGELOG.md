@@ -2,6 +2,13 @@
 
 Version counting is based on semantic versioning (Major.Feature.Patch)
 
+## Unreleased
+
+### YACReader
+
+* Add an option to always open files at the first page.
+* Add a privacy mode that saves no reading history: recent files, reading progress, bookmarks and library progress.
+
 ## 10.6.1
 
 ### WebUI

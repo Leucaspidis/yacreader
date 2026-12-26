@@ -309,6 +309,9 @@ void MainWindowViewer::setupUI()
 
     createToolBars();
 
+    // connected once the recent files actions exist
+    connect(optionsDialog, &YACReaderOptionsDialog::optionsChanged, this, &MainWindowViewer::refreshRecentFilesActionList);
+
     setWindowTitle("YACReader");
 
     checkNewVersion();
@@ -864,6 +867,10 @@ void MainWindowViewer::createToolBars()
 
 void MainWindowViewer::refreshRecentFilesActionList()
 {
+    const bool keepHistory = !Configuration::getConfiguration().getPrivacyMode();
+    openLatestComicAction->setEnabled(keepHistory);
+    clearRecentFilesAction->setEnabled(keepHistory);
+
     QStringList recentFilePaths = Configuration::getConfiguration().openRecentList();
 
     // TODO: Replace limit with something configurable
@@ -1846,6 +1853,11 @@ void MainWindowViewer::decreasePageZoomLevel()
 
 void MainWindowViewer::sendComic()
 {
+    // nothing is reported back to the library, so it keeps what it had
+    if (viewer->isPrivateSession()) {
+        return;
+    }
+
     auto client = new YACReaderLocalClient;
 
     connect(client, &YACReaderLocalClient::finished, client, &YACReaderLocalClient::deleteLater);

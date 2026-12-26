@@ -147,6 +147,7 @@ public slots:
     void goTo(int index);
     // in double page mode it goes to the last view, so the last pages are paired like when reading to the end
     void goToLastPage();
+    bool isPrivateSession() const;
     void doublePageSwitch();
     void setManga(bool manga);
     void doubleMangaPageSwitch();

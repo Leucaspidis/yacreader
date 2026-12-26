@@ -61,6 +61,14 @@ OptionsDialog::OptionsDialog(QWidget *parent)
     displayLayout->addWidget(showTimeInInformationLabel);
     displayBox->setLayout(displayLayout);
 
+    auto *filesBox = new QGroupBox(tr("Opening files"));
+    auto *filesLayout = new QVBoxLayout();
+    alwaysOpenAtFirstPage = new QCheckBox(tr("Always open files at the first page"));
+    privacyMode = new QCheckBox(tr("Privacy mode: do not save reading history, progress or bookmarks"));
+    filesLayout->addWidget(alwaysOpenAtFirstPage);
+    filesLayout->addWidget(privacyMode);
+    filesBox->setLayout(filesLayout);
+
     QGroupBox *magnifyingGlassBox = new QGroupBox(tr("Magnifying glass"));
     auto magnifyingGlassLayout = new QVBoxLayout();
     circularMagnifyingGlass = new QCheckBox(tr("Circular magnifying glass"));
@@ -160,6 +168,7 @@ OptionsDialog::OptionsDialog(QWidget *parent)
     layoutGeneral->addWidget(pathBox);
     layoutGeneral->addWidget(languageBox);
     layoutGeneral->addWidget(displayBox);
+    layoutGeneral->addWidget(filesBox);
     layoutGeneral->addWidget(magnifyingGlassBox);
     // layoutGeneral->addWidget(fitBox);
     layoutGeneral->addWidget(scrollBox);
@@ -365,6 +374,12 @@ void OptionsDialog::saveOptions()
 
     Configuration::getConfiguration().setShowTimeInInformation(showTimeInInformationLabel->isChecked());
 
+    Configuration::getConfiguration().setAlwaysOpenAtFirstPage(alwaysOpenAtFirstPage->isChecked());
+    Configuration::getConfiguration().setPrivacyMode(privacyMode->isChecked());
+    if (privacyMode->isChecked()) {
+        Configuration::getConfiguration().clearOpenRecentList();
+    }
+
     Configuration::getConfiguration().setMagnifyingGlassCircular(circularMagnifyingGlass->isChecked());
     Configuration::getConfiguration().setMagnifyingGlassRing(magnifyingGlassRing->isChecked());
     Configuration::getConfiguration().setMagnifyingGlassEdgeEase(magnifyingGlassEdgeEase->isChecked());
@@ -425,6 +440,9 @@ void OptionsDialog::restoreOptions(QSettings *settings)
     languageCombo->setCurrentIndex(languageIndex);
 
     showTimeInInformationLabel->setChecked(Configuration::getConfiguration().getShowTimeInInformation());
+
+    alwaysOpenAtFirstPage->setChecked(Configuration::getConfiguration().getAlwaysOpenAtFirstPage());
+    privacyMode->setChecked(Configuration::getConfiguration().getPrivacyMode());
 
     circularMagnifyingGlass->setChecked(Configuration::getConfiguration().getMagnifyingGlassCircular());
     magnifyingGlassRing->setChecked(Configuration::getConfiguration().getMagnifyingGlassRing());

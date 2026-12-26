@@ -385,6 +385,12 @@ jobs:
           name: windows-x64-qt6-${{ needs.initialization.outputs.build_number }}
           path: ci/win/Output/YACReader*.exe
 
+      - name: Upload portable build
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-x64-qt6-portable-${{ needs.initialization.outputs.build_number }}
+          path: ci/win/installer_contents
+
   # Windows ARM64 Qt6 build
   windows-arm64-qt6:
     name: Windows ARM64 (Qt6)

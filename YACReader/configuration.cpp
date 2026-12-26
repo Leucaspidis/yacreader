@@ -47,6 +47,10 @@ void Configuration::load(QSettings *settings)
 }
 void Configuration::updateOpenRecentList(QString path)
 {
+    if (getPrivacyMode()) {
+        return;
+    }
+
     QStringList list = openRecentList();
     list.removeAll(path);
     list.prepend(path);
