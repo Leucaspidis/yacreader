@@ -1555,6 +1555,11 @@ void Viewer::setBookmark(bool set)
     emit pageIsBookmark(set);
 }
 
+bool Viewer::isPrivateSession() const
+{
+    return render->isPrivateSession();
+}
+
 void Viewer::save()
 {
     if (render->hasLoadedComic()) {

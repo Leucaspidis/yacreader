@@ -280,7 +280,7 @@ public:
     QPoint easeViewerPos(const QPoint &viewerPos, const QSize &glassSize, bool circular) const;
     // Comic * getComic(){return comic;}
     const BookmarksDialog *getBookmarksDialog() { return bd; }
-    bool isPrivateSession() const { return render->isPrivateSession(); }
+    bool isPrivateSession() const;
     // returns the current index starting in 1 [1,nPages]
     unsigned int getIndex();
     void updateComic(ComicDB &comic);
